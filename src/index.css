@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary: 107, 70, 250;
+    --background: 255, 255, 255;
+    --spacing-scale: 1;
+  }
+
+  [data-theme='purple'] {
+    --primary: 107, 70, 250;
+  }
+  [data-theme='brown'] {
+    --primary: 139, 69, 19;
+  }
+  [data-theme='slate'] {
+    --primary: 93, 83, 134;
+  }
+  [data-theme='dark'] {
+    --primary: 26, 26, 36;
+  }
+
+  body {
+    background-color: theme('colors.background');
+    color: theme('colors.darkText');
+    font-family: theme('fontFamily.sans');
+    font-size: calc(1rem * var(--spacing-scale));
+  }
+}
+
+.spacing-s { --spacing-scale: 0.8; }
+.spacing-m { --spacing-scale: 1; }
+.spacing-l { --spacing-scale: 1.2; }
+
+/* Custom utility for hiding scrollbars but keeping functionality */
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
